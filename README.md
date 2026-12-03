@@ -10,7 +10,7 @@ Android Jetpack Compose app (`minSdk 26`, `targetSdk 34`) for automating Free Fi
 - **Spec Parser & Validator**: Bundles `templates/*.spec.json` and `skills/*/SKILL.md` from `Rajnishcodex/craftland-skills` in `app/src/main/assets/` and ports `map_tool.py` validation rules to Kotlin.
 - **2-Point Calibration**: Converts relative Craftland grid coordinates `(x, z)` to screen pixels `(px, py)` from 2 user-recorded reference points.
 - **Safety Gates**: Always pauses for human approval before `PUBLISH`, diamond spending, purchase/confirm dialogs, or cover image/text submission.
-- **Optional AI Mode**: Disabled by default. When enabled with your own Claude API key (stored in `EncryptedSharedPreferences`), sends screenshots/UI labels to Claude and executes the returned JSON action.
+- **Optional AI Mode (Antigravity Login)**: Disabled by default. Connects to your local **AgentOS** Antigravity bridge (`http://127.0.0.1:1236` or `1238`) so you can reuse your Antigravity OAuth login (`Check Login` / `Login with Antigravity`) without needing a separate API key.
 
 ## Setup & Installation
 1. Open the `CraftBot` folder in **Android Studio** (or download `app-debug.apk` from the GitHub Actions `build.yml` workflow artifacts) and install on your device.
@@ -25,5 +25,6 @@ Android Jetpack Compose app (`minSdk 26`, `targetSdk 34`) for automating Free Fi
 3. Tap two known grid points (for example grid `(0, 0)` and `(10, 10)`) and note their screen X/Y pixels.
 4. Open **CraftBot → Calibrate**, enter both grid + pixel pairs, and tap **Save Calibration**.
 
-## Known TODOs (Device-Specific UI Anchors)
-Exact Craftland editor button coordinates (e.g., object palette drag origin, Test Play button) vary by screen resolution and game updates and are **not** hardcoded guesses. See `UiAnchors` in `SpecStepBuilder.kt` (`TODO` markers) or use optional AI Mode.
+## Known TODOs
+- Exact Craftland editor button coordinates (e.g., object palette drag origin, Test Play button) vary by screen resolution and game updates and are **not** hardcoded guesses. See `UiAnchors` in `SpecStepBuilder.kt` (`TODO` markers).
+- `AntigravityClient.requestNextAction` targets `/api/agy/step` on the local AgentOS bridge (`TODO`: verify against your installed AgentOS bridge version).

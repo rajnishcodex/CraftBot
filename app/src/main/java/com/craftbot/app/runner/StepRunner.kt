@@ -2,7 +2,7 @@ package com.craftbot.app.runner
 
 import com.craftbot.app.accessibility.CraftBotService
 import com.craftbot.app.accessibility.ScreenSnapshot
-import com.craftbot.app.ai.ClaudeClient
+import com.craftbot.app.ai.AntigravityClient
 import com.craftbot.app.calibration.CoordinateMapper
 import com.craftbot.app.data.BotPreferences
 import com.craftbot.app.data.LogStore
@@ -72,11 +72,12 @@ object StepRunner {
 
         val mapper = CoordinateMapper(preferences.getCalibration())
         val aiMode = preferences.isAiModeEnabled()
-        val apiKey = preferences.getClaudeApiKey()
+        val bridgeUrl = preferences.getBridgeUrl()
+        val bridgeToken = preferences.getBridgeToken()
         val speed = preferences.getSpeedMultiplier()
 
-        if (aiMode && apiKey.isNotBlank()) {
-            runJob = scope.launch { runAiLoop(service, spec, apiKey, speed) }
+        if (aiMode) {
+            runJob = scope.launch { runAiLoop(service, spec, bridgeUrl, bridgeToken, speed) }
         } else {
             val steps = SpecStepBuilder.buildSteps(spec, mapper, anchors)
             runJob = scope.launch { runSpecSteps(service, steps, anchors, speed) }
@@ -262,16 +263,17 @@ object StepRunner {
     private suspend fun runAiLoop(
         service: CraftBotService,
         spec: MapSpec,
-        apiKey: String,
+        bridgeUrl: String,
+        bridgeToken: String,
         speed: Float
     ) {
         val maxAiSteps = 50
         _state.value = RunnerState(
             status = RunnerStatus.RUNNING,
             totalSteps = maxAiSteps,
-            statusMessage = "AI Mode active for ${spec.name}"
+            statusMessage = "Antigravity AI Mode active for ${spec.name}"
         )
-        LogStore.info("Starting AI Mode for '${spec.name}'")
+        LogStore.info("Starting Antigravity AI Mode for '${spec.name}'")
 
         for (stepNum in 1..maxAiSteps) {
             if (!scope.isActive) return
@@ -295,13 +297,19 @@ object StepRunner {
             }
 
             val goal = "Build Craftland map '${spec.name}' (${spec.mode}, ${spec.spawns.size} spawns, ${spec.objects.size} objects)"
-            val aiResult = ClaudeClient.requestNextAction(apiKey, goal, snap.visibleLabels, snap.screenshotBase64)
+            val aiResult = AntigravityClient.requestNextAction(
+                bridgeUrl = bridgeUrl,
+                token = bridgeToken,
+                goal = goal,
+                visibleLabels = snap.visibleLabels,
+                screenshotBase64 = snap.screenshotBase64
+            )
             val aiAction = aiResult.getOrElse { err ->
                 _state.value = _state.value.copy(
                     status = RunnerStatus.ERROR,
-                    statusMessage = "AI error: ${err.message}"
+                    statusMessage = "Antigravity error: ${err.message}"
                 )
-                LogStore.error("AI error: ${err.message}")
+                LogStore.error("Antigravity error: ${err.message}")
                 return
             }
 

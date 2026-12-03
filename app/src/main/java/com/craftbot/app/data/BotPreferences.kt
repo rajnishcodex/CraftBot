@@ -24,10 +24,23 @@ class BotPreferences(context: Context) {
         )
     }
 
-    fun getClaudeApiKey(): String = encryptedPrefs.getString(KEY_CLAUDE_API, "") ?: ""
+    fun getBridgeUrl(): String =
+        prefs.getString(KEY_BRIDGE_URL, DEFAULT_BRIDGE_URL) ?: DEFAULT_BRIDGE_URL
 
-    fun setClaudeApiKey(key: String) {
-        encryptedPrefs.edit().putString(KEY_CLAUDE_API, key.trim()).apply()
+    fun setBridgeUrl(url: String) {
+        prefs.edit().putString(KEY_BRIDGE_URL, url.trim().trimEnd('/')).apply()
+    }
+
+    fun getBridgeToken(): String = encryptedPrefs.getString(KEY_BRIDGE_TOKEN, "") ?: ""
+
+    fun setBridgeToken(token: String) {
+        encryptedPrefs.edit().putString(KEY_BRIDGE_TOKEN, token.trim()).apply()
+    }
+
+    fun getAgyEmail(): String = prefs.getString(KEY_AGY_EMAIL, "") ?: ""
+
+    fun setAgyEmail(email: String) {
+        prefs.edit().putString(KEY_AGY_EMAIL, email.trim()).apply()
     }
 
     fun isAiModeEnabled(): Boolean = prefs.getBoolean(KEY_AI_MODE, false)
@@ -70,18 +83,23 @@ class BotPreferences(context: Context) {
             .apply()
     }
 
-    private companion object {
-        const val KEY_CLAUDE_API = "claude_api_key"
-        const val KEY_AI_MODE = "ai_mode_enabled"
-        const val KEY_SPEED = "step_speed_multiplier"
-        const val KEY_P1_GX = "cal_p1_gx"
-        const val KEY_P1_GZ = "cal_p1_gz"
-        const val KEY_P1_SX = "cal_p1_sx"
-        const val KEY_P1_SY = "cal_p1_sy"
-        const val KEY_P2_GX = "cal_p2_gx"
-        const val KEY_P2_GZ = "cal_p2_gz"
-        const val KEY_P2_SX = "cal_p2_sx"
-        const val KEY_P2_SY = "cal_p2_sy"
-        const val KEY_CALIBRATED = "cal_done"
+    companion object {
+        const val DEFAULT_BRIDGE_URL = "http://127.0.0.1:1236"
+        const val DEBUG_BRIDGE_URL = "http://127.0.0.1:1238"
+
+        private const val KEY_BRIDGE_URL = "agy_bridge_url"
+        private const val KEY_BRIDGE_TOKEN = "agy_bridge_token"
+        private const val KEY_AGY_EMAIL = "agy_email"
+        private const val KEY_AI_MODE = "ai_mode_enabled"
+        private const val KEY_SPEED = "step_speed_multiplier"
+        private const val KEY_P1_GX = "cal_p1_gx"
+        private const val KEY_P1_GZ = "cal_p1_gz"
+        private const val KEY_P1_SX = "cal_p1_sx"
+        private const val KEY_P1_SY = "cal_p1_sy"
+        private const val KEY_P2_GX = "cal_p2_gx"
+        private const val KEY_P2_GZ = "cal_p2_gz"
+        private const val KEY_P2_SX = "cal_p2_sx"
+        private const val KEY_P2_SY = "cal_p2_sy"
+        private const val KEY_CALIBRATED = "cal_done"
     }
 }
