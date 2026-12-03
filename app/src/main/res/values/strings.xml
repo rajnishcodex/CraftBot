@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CraftBot</string>
+    <string name="accessibility_service_description">CraftBot reads Craftland editor UI and performs tap/drag gestures only inside Free Fire MAX (com.dts.freefiremax) when started by the user.</string>
+    <string name="disclaimer_banner">Warning: Automating game UI may violate Free Fire terms and risk account action. Use a test account only.</string>
+</resources>

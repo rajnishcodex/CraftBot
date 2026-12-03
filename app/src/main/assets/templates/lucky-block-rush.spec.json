@@ -1,0 +1,29 @@
+{
+  "name": "Lucky Block Kick (starter)",
+  "mode": "Custom/Parkour-style (confirm in editor)",
+  "base_map": "Origin Land",
+  "teams": {"count": 1, "members_per_team": 8},
+  "spawns": [
+    {"team": 1, "x": 0, "y": 0, "z": 0},
+    {"team": 1, "x": 4, "y": 0, "z": 0},
+    {"team": 1, "x": -4, "y": 0, "z": 0}
+  ],
+  "objects": [
+    {"type": "lucky_block_pad", "x": 0, "y": 0, "z": 10, "rot": 0},
+    {"type": "shop_trigger", "x": 10, "y": 0, "z": 0, "rot": 0},
+    {"type": "sell_trigger", "x": -10, "y": 0, "z": 0, "rot": 0},
+    {"type": "boundary_barrier", "x": 0, "y": 0, "z": 30, "rot": 0}
+  ],
+  "object_budget": 500,
+  "droptable": [
+    {"item": "common", "weight": 60, "value": 10},
+    {"item": "rare", "weight": 25, "value": 50},
+    {"item": "epic", "weight": 10, "value": 250},
+    {"item": "legendary", "weight": 4, "value": 1500},
+    {"item": "secret", "weight": 1, "value": 10000}
+  ],
+  "systems": [
+    {"name": "kick_power", "spec": "state power:int=1; event KickBlock -> roll droptable -> add item; upgrade cost = 50*1.6^power"},
+    {"name": "rebirth", "spec": "state rebirths:int=0 cap=35; reset coins; multiplier = 1+0.25*rebirths"}
+  ]
+}
