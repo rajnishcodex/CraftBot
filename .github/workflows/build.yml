@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -44,3 +46,13 @@ jobs:
         with:
           name: craftbot-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to GitHub Release (latest)
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: CraftBot latest debug APK
+          body: Debug APK built from the latest commit on main. Install on a test device only.
+          prerelease: true
+          files: app/build/outputs/apk/debug/app-debug.apk
